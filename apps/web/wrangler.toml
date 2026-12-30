@@ -1,0 +1,18 @@
+name = "openreel"
+compatibility_date = "2024-01-01"
+pages_build_output_dir = "dist"
+
+# Cloudflare Pages configuration for OpenReel video editor
+# This app requires special headers for SharedArrayBuffer (used by FFmpeg.wasm)
+# The hosted editor is https://openreel-3pq.pages.dev.
+# Only the media-sharing proxy uses the production Worker binding.
+
+[env.production]
+name = "openreel"
+
+[[env.production.services]]
+binding = "SHARE_SERVICE"
+service = "openreel-cloud"
+
+[env.preview]
+name = "openreel-preview"
